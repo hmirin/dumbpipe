@@ -311,7 +311,8 @@ async fn create_endpoint(
 ) -> Result<Endpoint> {
     let mut builder = Endpoint::builder(presets::N0)
         .secret_key(secret_key)
-        .alpns(alpns);
+        .alpns(alpns)
+        .proxy_from_env();
     if let Some(addr) = common.ipv4_addr {
         builder = builder.bind_addr(addr)?;
     }
